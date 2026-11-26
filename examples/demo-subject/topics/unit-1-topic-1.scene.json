@@ -1,0 +1,24 @@
+{
+  "schema": 1,
+  "id": "von-neumann",
+  "title": "Stored-program machine",
+  "camera": { "azimuth": 45, "elevation": 30, "scale": 24 },
+  "parts": [
+    { "id": "base", "shape": { "kind": "box", "min": [0, 0, 0], "size": [10, 6, 0.5] }, "color": 7 },
+    { "id": "cpu", "shape": { "kind": "box", "min": [1, 1.5, 0.5], "size": [3, 3, 1.2] }, "color": 0, "label": "CPU" },
+    { "id": "alu", "shape": { "kind": "cylinder", "base": [2.5, 3, 1.7], "radius": 0.8, "height": 0.6, "segments": 28 }, "color": 3, "label": "ALU" },
+    { "id": "memory", "shape": { "kind": "box", "min": [6, 1, 0.5], "size": [3, 4, 1.2] }, "color": 1, "label": "Memory" },
+    { "id": "bus", "shape": { "kind": "tube", "path": [[3.5, 3, 1.9], [6.8, 3, 1.9]], "radius": 0.18 }, "color": 4 },
+    { "id": "fetch", "shape": { "kind": "arrow", "from": [6.4, 5.5, 0.51], "to": [3.6, 5.5, 0.51], "width": 0.35 }, "color": 5 }
+  ],
+  "callouts": [
+    { "id": "c-cpu", "anchor": [2.5, 1.5, 1.7], "text": "CPU: control unit + registers", "part": "cpu" },
+    { "id": "c-mem", "anchor": [7.5, 1, 1.7], "text": "Memory holds code and data", "part": "memory" },
+    { "id": "c-bus", "anchor": [5, 3, 2.08], "text": "System bus", "part": "bus" }
+  ],
+  "steps": [
+    { "title": "The machine", "caption": "One memory stores both the program and its data.", "callouts": ["c-cpu", "c-mem"] },
+    { "title": "Fetch", "caption": "The CPU fetches the next instruction over the bus.", "highlight": ["bus", "fetch"], "callouts": ["c-bus"] },
+    { "title": "Execute", "caption": "The ALU lifts out to show where arithmetic happens.", "highlight": ["alu"], "offsets": [{ "part": "alu", "by": [0, 0, 1.2] }] }
+  ]
+}

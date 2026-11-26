@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "id": "demo-subject",
+  "title": "Computer Organisation (demo)",
+  "code": "DEMO101",
+  "units": [
+    {
+      "id": "unit-1",
+      "title": "Basic structure of computers",
+      "topics": [
+        { "id": "unit-1-topic-1", "title": "Stored-program (von Neumann) architecture" },
+        { "id": "unit-1-topic-2", "title": "Instruction cycle" }
+      ]
+    },
+    {
+      "id": "unit-2",
+      "title": "Memory organisation",
+      "topics": [
+        { "id": "unit-2-topic-1", "title": "Memory hierarchy" }
+      ]
+    }
+  ]
+}

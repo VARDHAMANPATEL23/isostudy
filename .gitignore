@@ -1,0 +1,92 @@
+# ==============================================================================
+# isostudy (.gitignore)
+#
+# Rules:
+# - crates/ is the generic, publishable Rust app: no AI/API/MCP code, ever.
+# - workspace/ is gitignored, private exam data: nothing personal (names,
+#   college, subject codes, lecture slides, notes) ever goes into git.
+# - .agents/ and skills/ are external upstream developer skills, fetched on-demand
+#   via ./setup.sh --skills rather than being directly committed.
+# - examples/demo-subject/ is generic and tracked for tests and README.
+# ==============================================================================
+
+/workspace/
+workspace/**
+*.subject.json
+extracted/
+
+/.agents/
+.agents/
+/skills/
+skills/
+/anatomy.zip
+AGENTS.md
+CLAUDE.md
+
+/target/
+target/**
+**/*.rs.bk
+*.bk
+
+/examples/*/dist/
+examples/**/dist/
+dist/
+*.bundle.json
+
+/*.png
+/*.jpg
+/*.jpeg
+/*.webp
+/*.svg.tmp
+*.sheet.png
+*.snap.png
+sheet_*.png
+notes_*.png
+u*_t*.png
+cad_workbench_view.png
+
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+venv/
+.venv/
+env/
+
+/.playwright-mcp/
+.playwright-mcp/
+/.taste-skill/
+.taste-skill/
+scratch/
+
+*.db
+*.db-*
+*.db-journal
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.bak
+
+.env
+.env.*
+*.env
+
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# JetBrains / VSCode / Editors
+.idea/
+.vscode/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~

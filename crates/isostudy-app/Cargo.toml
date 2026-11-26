@@ -1,0 +1,39 @@
+[package]
+name = "isostudy-app"
+description = "isostudy: a GPU-rendered (Rune) offline exam-prep studio with interactive isometric figures, plus a CLI."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+default-run = "isostudy"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[[bin]]
+name = "isostudy"
+path = "src/main.rs"
+
+[features]
+default = ["gui"]
+# The Rune desktop/web GUI. Off, the binary is CLI-only (ingest, validate, progress, export
+# notes) and builds without Rune's system libraries.
+gui = ["dep:rune"]
+# Headless --snap/--video/--script in *release* builds too (debug builds always have them).
+tooling = ["gui", "rune/tooling"]
+
+[dependencies]
+isostudy-core = { workspace = true }
+isostudy-iso = { workspace = true }
+serde_json = { workspace = true }
+rune = { workspace = true, optional = true }
+
+[target.'cfg(not(target_arch = "wasm32"))'.dependencies]
+isostudy-ingest = { workspace = true }
+isostudy-export = { workspace = true }
+clap = { workspace = true }
+anyhow = { workspace = true }
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { workspace = true }

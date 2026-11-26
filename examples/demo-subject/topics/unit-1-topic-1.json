@@ -1,0 +1,41 @@
+{
+  "schema": 1,
+  "id": "unit-1-topic-1",
+  "unit_id": "unit-1",
+  "title": "Stored-program (von Neumann) architecture",
+  "summary": "A stored-program computer keeps instructions and data in the same memory, and a CPU repeatedly fetches, decodes and executes instructions from it over a shared bus.",
+  "sections": [
+    {
+      "heading": "The idea",
+      "body": "Before stored-program machines, a program was wired into the hardware. Von Neumann's 1945 report proposed storing the program in memory as numbers, just like data.\n\nBecause code is data, a program can be loaded, copied and even modified by another program.",
+      "cites": ["demo-notes-p1"]
+    },
+    {
+      "heading": "Components",
+      "body": "Five parts: input, output, memory, the arithmetic-logic unit (ALU), and the control unit. The ALU and control unit together form the CPU.",
+      "cites": ["demo-notes-p1"]
+    },
+    {
+      "heading": "The bottleneck",
+      "body": "Instructions and data share one path to memory, so the CPU can wait on the bus. This is the von Neumann bottleneck; caches and separate instruction/data paths (Harvard-style L1 caches) reduce it."
+    }
+  ],
+  "key_points": [
+    "Program and data share one memory.",
+    "CPU = control unit + ALU + registers.",
+    "Shared bus → von Neumann bottleneck."
+  ],
+  "questions": [
+    { "prompt": "Explain the stored-program concept with a neat diagram.", "marks": 5 },
+    { "prompt": "What is the von Neumann bottleneck and how do caches help?", "marks": 3 }
+  ],
+  "scene": "unit-1-topic-1.scene.json",
+  "citations": [
+    {
+      "id": "demo-notes-p1",
+      "source": "materials/demo-notes.pdf",
+      "locator": { "kind": "page", "n": 1 },
+      "excerpt": "Placeholder citation: in a real subject this points at a page of your own notes."
+    }
+  ]
+}
